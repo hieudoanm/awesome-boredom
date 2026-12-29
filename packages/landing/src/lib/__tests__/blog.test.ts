@@ -49,6 +49,38 @@ describe('getBlogPosts', () => {
     expect(getBlogPost('missing')).toBeUndefined();
   });
 
+  it('normalizes numeric and timestamp frontmatter values', async () => {
+    mockedReaddir.mockReturnValue(['numeric.md', 'timestamp.md'] as never);
+    mockedRead.mockImplementation(((p: string) =>
+      p.includes('numeric')
+        ? '---\ntitle: 7\ndate: 2020\nsummary: 3\n---\nbody'
+        : '---\ntitle: Stamp\ndate: !!timestamp 2020-01-01\nsummary: stamped\n---\nbody') as never);
+    const { getBlogPost } = await import('../blog');
+    expect(getBlogPost('numeric')?.title).toBe('7');
+    expect(getBlogPost('numeric')?.date).toBe('2020');
+    expect(getBlogPost('numeric')?.summary).toBe('3');
+    expect(getBlogPost('timestamp')?.date).toBe('2020-01-01');
+    expect(getBlogPost('timestamp')?.dateLabel).toBe('1 January 2020');
+  });
+
+  it('ignores non-object frontmatter values', async () => {
+    mockedReaddir.mockReturnValue(['scalar.md'] as never);
+    mockedRead.mockReturnValue('---\nplain scalar\n---\nbody' as never);
+    const { getBlogPosts } = await import('../blog');
+    expect(getBlogPosts()[0]?.title).toBe('scalar');
+    expect(getBlogPosts()[0]?.summary).toBe('');
+  });
+
+  it('uses the slug as a tie-breaker for posts with equal dates', async () => {
+    mockedReaddir.mockReturnValue(['aaa.md', 'bbb.md'] as never);
+    mockedRead.mockImplementation(
+      ((p: string) =>
+        `---\ntitle: ${p.includes('aaa') ? 'A' : 'B'}\ndate: 2020-01-01\nsummary: s\n---\nbody`) as never
+    );
+    const { getBlogPosts } = await import('../blog');
+    expect(getBlogPosts().map((post) => post.slug)).toEqual(['bbb', 'aaa']);
+  });
+
   it('derives date labels, folded summaries, word counts, and reading time', async () => {
     mockedReaddir.mockReturnValue(['post.md'] as never);
     mockedRead.mockReturnValue(
@@ -71,6 +103,7 @@ describe('word count helpers', () => {
         '## Heading\n\nOne two [three](https://example.com).\n\n```ts\nconst ignored = true;\n```\n'
       )
     ).toBe(4);
+    expect(countWords('```ts\nconst ignored = true;\n```\n')).toBe(0);
     expect(readingTimeFor(1)).toBe(1);
     expect(readingTimeFor(200)).toBe(1);
     expect(readingTimeFor(201)).toBe(2);
