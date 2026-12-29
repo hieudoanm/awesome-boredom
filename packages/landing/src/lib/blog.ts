@@ -37,7 +37,7 @@ export const getBlogPosts = (): BlogPost[] => {
       );
       return {
         slug: file.replace(/\.md$/, ''),
-        title: meta.title ?? file,
+        title: meta.title ?? file.replace(/\.md$/, ''),
         date: meta.date ?? '',
         summary: meta.summary ?? '',
         html: marked.parse(body) as string,

@@ -49,6 +49,19 @@ describe('blog/[slug] page', () => {
     expect(html).toContain('Boredom');
     expect(html).toContain('References');
   });
+  it('calls notFound for an unknown slug', async () => {
+    const mod = await import('../blog/[slug]/page');
+    await expect(
+      renderPage(mod.default, { params: Promise.resolve({ slug: 'nope' }) })
+    ).rejects.toThrow('NOT_FOUND');
+  });
+  it('returns empty metadata for an unknown slug', async () => {
+    const mod = await import('../blog/[slug]/page');
+    const meta = await mod.generateMetadata({
+      params: Promise.resolve({ slug: 'nope' }),
+    });
+    expect(meta).toEqual({});
+  });
   it('generates metadata', async () => {
     const mod = await import('../blog/[slug]/page');
     const params = await mod.generateStaticParams();
