@@ -1,0 +1,9 @@
+/* TEAM */
+Project: Awesome Boredom
+Site: https://hieudoanm.github.io/awesome-boredom/
+Source: https://github.com/hieudoanm/awesome-boredom
+
+/* SITE */
+Last update: 2026-12-06
+Language: English
+Doctype: HTML5

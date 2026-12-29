@@ -1,0 +1,21 @@
+{
+  "collections": [
+    {
+      "slug": "landmark-books",
+      "title": "Landmark Books on Boredom",
+      "description": "The foundational long-form works — psychology, history and philosophy of boredom.",
+      "ids": [
+        "out-of-my-skull",
+        "boredom-a-lively-history",
+        "a-philosophy-of-boredom",
+        "experience-without-qualities"
+      ]
+    },
+    {
+      "slug": "measuring-boredom",
+      "title": "Measuring Boredom",
+      "description": "Psychometric instruments for state boredom and boredom proneness.",
+      "ids": ["boredom-proneness-scale", "multidimensional-state-boredom-scale"]
+    }
+  ]
+}
