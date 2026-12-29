@@ -38,10 +38,16 @@ try {
   await page.getByRole('heading', { name: 'Build Products', exact: true }).waitFor();
   assert(await page.getByRole('button', { name: 'Record spin', exact: true }).isVisible());
 
-  await page.getByRole('button', { name: /All Products/ }).first().click();
+  await page
+    .getByRole('button', { name: /All Products/ })
+    .first()
+    .click();
   await page.getByPlaceholder('Search products…').fill('neural network');
   await page.getByRole('button', { name: 'Neural Network', exact: true }).last().click();
-  await page.getByRole('button', { name: /Neural Network/ }).first().waitFor();
+  await page
+    .getByRole('button', { name: /Neural Network/ })
+    .first()
+    .waitFor();
 
   await page.getByRole('button', { name: 'Build It with AI', exact: true }).click();
   await page
@@ -56,7 +62,9 @@ try {
     assert(page.url().endsWith(`/#${mode.id}`), `expected hash #${mode.id}, got ${page.url()}`);
     await page.getByRole('button', { name: mode.roll, exact: true }).click();
     await page.getByText('Your Topic', { exact: false }).first().waitFor({ timeout: 5000 });
-    const topicLinks = await page.locator('main a[href^="https://www.google.com/search?q="]').count();
+    const topicLinks = await page
+      .locator('main a[href^="https://www.google.com/search?q="]')
+      .count();
     assert(topicLinks > 0, `${mode.id}: rolled topic is not linked to Google search`);
   }
 

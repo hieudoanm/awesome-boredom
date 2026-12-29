@@ -48,7 +48,10 @@ try {
 
   await page.getByRole('button', { name: 'Build', exact: true }).click();
   await page.getByRole('heading', { name: 'Build Products', exact: true }).waitFor();
-  await page.getByRole('button', { name: /All Products/ }).first().click();
+  await page
+    .getByRole('button', { name: /All Products/ })
+    .first()
+    .click();
   await page.getByPlaceholder('Search products…').waitFor();
   await page.waitForTimeout(250);
   await screenshot(page, 4, 'build-picker');
