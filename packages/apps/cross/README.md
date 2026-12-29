@@ -13,7 +13,7 @@ in sibling directories such as `apps/mobile/<platform>/` or
 
 | Path               | Package                        | Toolkit                        | Bundles                                                            |
 | ------------------ | ------------------------------ | ------------------------------ | ------------------------------------------------------------------ |
-| [`tauri/`](tauri/) | `@awesome-boredom/cross-tauri` | Tauri v2, React 19, Vite, Rust | macOS DMG; Windows MSI/setup EXE; Linux AppImage/DEB/RPM           |
+| [`tauri/`](tauri/) | `@awesome-boredom/tauri` | Tauri v2, React 19, Vite, Rust | macOS DMG; Windows MSI/setup EXE; Linux AppImage/DEB/RPM           |
 
 ## Tauri application
 
@@ -70,11 +70,11 @@ cargo clippy --all-targets --locked -- -D warnings
 From the repository root, the app can be checked through pnpm filters:
 
 ```bash
-pnpm --filter @awesome-boredom/cross-tauri format:check
-pnpm --filter @awesome-boredom/cross-tauri lint
-pnpm --filter @awesome-boredom/cross-tauri typecheck
-pnpm --filter @awesome-boredom/cross-tauri build
-pnpm --filter @awesome-boredom/cross-tauri e2e
+pnpm --filter @awesome-boredom/tauri format:check
+pnpm --filter @awesome-boredom/tauri lint
+pnpm --filter @awesome-boredom/tauri typecheck
+pnpm --filter @awesome-boredom/tauri build
+pnpm --filter @awesome-boredom/tauri e2e
 ```
 
 [`ci-cross-tauri.yaml`](../../../.github/workflows/ci-cross-tauri.yaml) runs

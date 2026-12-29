@@ -1,9 +1,9 @@
 {
-  "name": "@awesome-boredom/cross-tauri",
+  "name": "@awesome-boredom/tauri",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Awesome Boredom — Build, Develop, Weird Search, and Deep Research in one Tauri app",
+  "description": "Awesome Boredom \u2014 Build, Develop, Weird Search, and Deep Research in one Tauri app",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

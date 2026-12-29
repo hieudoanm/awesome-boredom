@@ -52,16 +52,16 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check formatting
-        run: pnpm --filter @awesome-boredom/cross-tauri format:check
+        run: pnpm --filter @awesome-boredom/tauri format:check
 
       - name: Lint
-        run: pnpm --filter @awesome-boredom/cross-tauri lint
+        run: pnpm --filter @awesome-boredom/tauri lint
 
       - name: Typecheck
-        run: pnpm --filter @awesome-boredom/cross-tauri typecheck
+        run: pnpm --filter @awesome-boredom/tauri typecheck
 
       - name: Build Web UI
-        run: pnpm --filter @awesome-boredom/cross-tauri build
+        run: pnpm --filter @awesome-boredom/tauri build
 
       - name: Check Rust shell
         working-directory: packages/apps/cross/tauri/src-tauri

@@ -12,7 +12,7 @@ awesome-boredom/
 ├── packages/
 │   ├── data/            # @awesome-boredom/data — resources.csv, collections.json, scripts
 │   ├── landing/         # @awesome-boredom/landing — Next.js 16 static export
-│   └── apps/cross/tauri # @awesome-boredom/cross-tauri — Tauri desktop app
+│   └── apps/cross/tauri # @awesome-boredom/tauri — Tauri desktop app
 ├── assets/              # branding SVG sources + rasterise/sync scripts
 ├── scripts/             # install/release helper scripts
 └── .github/workflows/   # CI
