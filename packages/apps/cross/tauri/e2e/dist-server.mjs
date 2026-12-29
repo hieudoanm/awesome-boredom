@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -32,7 +32,7 @@ const resolveFile = async (urlPath) => {
   }
   const distRoot = normalize(DIST_DIR);
   let file = normalize(join(DIST_DIR, pathname));
-  if (!file.startsWith(distRoot)) return null;
+  if (file !== distRoot && !file.startsWith(`${distRoot}${sep}`)) return null;
   const fileStat = await stat(file).catch(() => null);
   if (fileStat?.isDirectory()) {
     const index = join(file, 'index.html');

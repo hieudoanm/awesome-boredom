@@ -14,7 +14,8 @@ awesome-boredom/
 │   ├── landing/         # @awesome-boredom/landing — Next.js 16 static export
 │   └── apps/cross/tauri # @awesome-boredom/cross-tauri — Tauri desktop app
 ├── assets/              # branding SVG sources + rasterise/sync scripts
-└── .github/workflows/ # CI
+├── scripts/             # install/release helper scripts
+└── .github/workflows/   # CI
 ```
 
 ## Commands
