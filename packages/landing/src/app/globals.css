@@ -124,3 +124,172 @@ main {
 .mockup-code .text-base-content\/50 {
   color: color-mix(in oklch, var(--color-neutral-content) 50%, transparent);
 }
+
+.blog-article {
+  color: color-mix(in oklch, var(--color-base-content) 86%, transparent);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.blog-article > * {
+  margin: 0;
+}
+
+.blog-article > * + * {
+  margin-top: 1.25rem;
+}
+
+.blog-article h1,
+.blog-article h2,
+.blog-article h3,
+.blog-article h4 {
+  margin: 0;
+  color: var(--color-base-content);
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.blog-article h1 {
+  font-size: 2rem;
+  margin-top: 2.75rem;
+}
+
+.blog-article h2 {
+  font-size: 1.65rem;
+  margin-top: 2.75rem;
+}
+
+.blog-article h3 {
+  font-size: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.blog-article h4 {
+  font-size: 1.05rem;
+  margin-top: 2rem;
+}
+
+.blog-article > h1:first-child,
+.blog-article > h2:first-child,
+.blog-article > h3:first-child,
+.blog-article > h4:first-child {
+  margin-top: 0;
+}
+
+.blog-article a {
+  color: var(--color-base-content);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  transition: opacity 150ms ease;
+}
+
+.blog-article a:hover {
+  opacity: 0.68;
+}
+
+.blog-article strong {
+  color: var(--color-base-content);
+  font-weight: 700;
+}
+
+.blog-article ul,
+.blog-article ol {
+  padding-inline-start: 1.5rem;
+}
+
+.blog-article ul {
+  list-style: disc;
+}
+
+.blog-article ol {
+  list-style: decimal;
+}
+
+.blog-article li {
+  padding-inline-start: 0.25rem;
+}
+
+.blog-article li::marker {
+  color: color-mix(in oklch, var(--color-base-content) 45%, transparent);
+}
+
+.blog-article li + li {
+  margin-top: 0.45rem;
+}
+
+.blog-article blockquote {
+  border-inline-start: 3px solid
+    color-mix(in oklch, var(--color-base-content) 28%, transparent);
+  color: color-mix(in oklch, var(--color-base-content) 68%, transparent);
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.65;
+  padding-inline-start: 1.25rem;
+}
+
+.blog-article code {
+  border: 1px solid
+    color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border-radius: 0.3rem;
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    monospace;
+  font-size: 0.86em;
+  padding: 0.12rem 0.32rem;
+}
+
+.blog-article pre {
+  border: 1px solid
+    color-mix(in oklch, var(--color-base-content) 12%, transparent);
+  border-radius: 0.75rem;
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+  line-height: 1.65;
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+}
+
+.blog-article pre code {
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  padding: 0;
+}
+
+.blog-article hr {
+  border: 0;
+  border-top: 1px solid
+    color-mix(in oklch, var(--color-base-content) 14%, transparent);
+  margin-block: 2.5rem;
+}
+
+.blog-article table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.blog-article th,
+.blog-article td {
+  border: 1px solid
+    color-mix(in oklch, var(--color-base-content) 14%, transparent);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.blog-article th {
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+  font-weight: 700;
+}

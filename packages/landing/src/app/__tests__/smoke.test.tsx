@@ -35,6 +35,8 @@ describe('blog index', () => {
     const html = renderToStaticMarkup(mod.default() as ReactElement);
     expect(html.length).toBeGreaterThan(0);
     expect(html).toContain('systematic-review');
+    expect(html).toContain('words');
+    expect(html).toContain('min read');
   });
 });
 
@@ -48,6 +50,8 @@ describe('blog/[slug] page', () => {
     });
     expect(html).toContain('Boredom');
     expect(html).toContain('References');
+    expect(html).toContain('words');
+    expect(html).toContain('min read');
   });
   it('calls notFound for an unknown slug', async () => {
     const mod = await import('../blog/[slug]/page');

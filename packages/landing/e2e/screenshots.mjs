@@ -45,8 +45,8 @@ const BASE_PATH = '/awesome-boredom';
 
 const PAGES = [
   { path: '/', name: 'home' },
-  { path: '/collections', name: 'collections' },
-  { path: '/news', name: 'news' },
+  { path: '/blog', name: 'blog' },
+  { path: '/blog/boredom-systematic-review', name: 'blog-post' },
 ];
 
 const VIEWPORT = { width: 1600, height: 900 }; // 16:9
