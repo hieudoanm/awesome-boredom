@@ -1,0 +1,91 @@
+name: CI / Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: false
+        default: latest
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Download cross-tauri artifacts (ci-cross-tauri)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha="${{ github.sha }}"
+          run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-cross-tauri.yaml/runs?head_sha=${sha}&status=success&per_page=1" \
+            --jq '.workflow_runs[0].id // empty' || true)
+          if [ -z "$run_id" ]; then
+            run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-cross-tauri.yaml/runs?branch=master&status=success&per_page=1" \
+              --jq '.workflow_runs[0].id // empty' || true)
+          fi
+          if [ -z "$run_id" ]; then
+            echo "::warning::No successful ci-cross-tauri run found; skipping these artifacts"
+            exit 0
+          fi
+          gh api "repos/${{ github.repository }}/actions/runs/${run_id}/artifacts?per_page=100" \
+            --jq '.artifacts[].name' | while read -r name; do
+              case "$name" in
+                cross-tauri-*) gh run download "${run_id}" --name "$name" --dir tauri || echo "::warning::Failed to download artifact ${name} (expired?)" ;;
+              esac
+            done
+
+      - name: Flatten Tauri bundles into release assets
+        shell: bash
+        run: |
+          mkdir -p dist
+          # linuxdeploy-*.AppImage files are bundler tools downloaded into
+          # the bundle dir — never ship them as release assets.
+          find tauri -type f ! -name 'linuxdeploy*' \
+            \( -name '*.dmg' -o -name '*.msi' -o -name '*.exe' \
+               -o -name '*.AppImage' -o -name '*.deb' -o -name '*.rpm' \) \
+            | while read -r f; do
+              base="$(basename "$f")"
+              case "$base" in
+                *aarch64.dmg)      out="awesome-boredom-macos-arm64.dmg" ;;
+                *_arm64.dmg)       out="awesome-boredom-macos-arm64.dmg" ;;
+                *_x64.dmg)         out="awesome-boredom-macos-x64.dmg" ;;
+                *_x64_en-US.msi)   out="awesome-boredom-windows-x64.msi" ;;
+                *_x64-setup.exe)   out="awesome-boredom-windows-x64-setup.exe" ;;
+                *_amd64.deb)       out="awesome-boredom-linux-x64.deb" ;;
+                *_amd64.AppImage)  out="awesome-boredom-linux-x64.AppImage" ;;
+                *_x86_64.rpm)      out="awesome-boredom-linux-x64.rpm" ;;
+                *)                out="$base" ;;
+              esac
+              cp "$f" "dist/$out"
+            done
+          ls -la dist
+
+      - name: Delete existing latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete ${{ inputs.tag }} --yes --cleanup-tag || true
+          git push origin :refs/tags/${{ inputs.tag }} || true
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3.1.1
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: Awesome Boredom (${{ inputs.tag }})
+          body_path: RELEASE.md
+          files: |
+            dist/*
