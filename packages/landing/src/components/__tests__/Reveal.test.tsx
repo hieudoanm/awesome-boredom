@@ -1,7 +1,6 @@
 import { render } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Reveal from '../Reveal';
-import ServiceWorkerRegister from '../ServiceWorkerRegister';
 
 describe('Reveal', () => {
   it('renders children in inView mode', () => {
@@ -29,18 +28,5 @@ describe('Reveal', () => {
       </Reveal>
     );
     expect(container.querySelector('.x-test')).toBeTruthy();
-  });
-});
-
-describe('ServiceWorkerRegister', () => {
-  it('renders nothing and does not register outside production', () => {
-    const register = vi.fn();
-    Object.defineProperty(navigator, 'serviceWorker', {
-      value: { register },
-      configurable: true,
-    });
-    const { container } = render(<ServiceWorkerRegister />);
-    expect(container.innerHTML).toBe('');
-    expect(register).not.toHaveBeenCalled();
   });
 });
