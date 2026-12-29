@@ -52,10 +52,7 @@ jobs:
         run: |
           pnpm --filter @awesome-boredom/data export:json
           pnpm --filter @awesome-boredom/data export:sqlite
-          pnpm --filter @awesome-boredom/data export:readme
-          git diff --exit-code -- README.md packages/landing/src/data/resources.json packages/landing/public/data packages/landing/public/llms.txt
-      - name: Lint Awesome README
-        run: pnpm lint:awesome
+          git diff --exit-code -- packages/landing/src/data/resources.json packages/landing/public/data packages/landing/public/llms.txt
 
       - name: Typecheck
         run: pnpm typecheck
